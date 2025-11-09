@@ -1,17 +1,35 @@
 import { useState } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleNavigation = (hash = '') => {
+    if (isHomePage) {
+      // On home page, scroll to section
+      if (hash) {
+        const element = document.getElementById(hash.replace('#', ''));
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } else {
+      // On other pages, navigate to home with hash
+      navigate(`/${hash}`);
+    }
     setIsMenuOpen(false);
   };
 
-  const scrollToContact = () => {
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
+  const handleLogoClick = () => {
+    if (isHomePage) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate('/');
     }
     setIsMenuOpen(false);
   };
@@ -22,7 +40,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo - Clickable to go to home */}
           <button 
-            onClick={scrollToTop}
+            onClick={handleLogoClick}
             className="flex items-center hover:opacity-80 transition-opacity cursor-pointer"
           >
             <span className="text-orange-red text-3xl md:text-4xl font-bold">✓</span>
@@ -31,17 +49,32 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-6">
-            <a href="#services" className="text-gray-800 hover:text-orange-red transition-colors">Services</a>
-            <a href="#stories" className="text-gray-800 hover:text-orange-red transition-colors">Their Stories</a>
-            <a href="#our-story" className="text-gray-800 hover:text-orange-red transition-colors">Our Story</a>
             <button 
-              onClick={scrollToTop}
+              onClick={() => handleNavigation('#services')}
+              className="text-gray-800 hover:text-orange-red transition-colors"
+            >
+              Services
+            </button>
+            <button 
+              onClick={() => handleNavigation('#stories')}
+              className="text-gray-800 hover:text-orange-red transition-colors"
+            >
+              Their Stories
+            </button>
+            <button 
+              onClick={() => handleNavigation('#our-story')}
+              className="text-gray-800 hover:text-orange-red transition-colors"
+            >
+              Our Story
+            </button>
+            <button 
+              onClick={handleLogoClick}
               className="text-gray-800 hover:text-orange-red transition-colors"
             >
               Varnan
             </button>
             <button 
-              onClick={scrollToContact}
+              onClick={() => handleNavigation('#contact')}
               className="bg-orange-red text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-opacity-90 transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -65,17 +98,32 @@ const Header = () => {
         {/* Mobile Menu */}
         {isMenuOpen && (
           <div className="lg:hidden py-4 space-y-3">
-            <a href="#services" className="block text-gray-800 hover:text-orange-red" onClick={() => setIsMenuOpen(false)}>Services</a>
-            <a href="#stories" className="block text-gray-800 hover:text-orange-red" onClick={() => setIsMenuOpen(false)}>Their Stories</a>
-            <a href="#our-story" className="block text-gray-800 hover:text-orange-red" onClick={() => setIsMenuOpen(false)}>Our Story</a>
             <button 
-              onClick={scrollToTop}
+              onClick={() => handleNavigation('#services')}
+              className="block w-full text-left text-gray-800 hover:text-orange-red"
+            >
+              Services
+            </button>
+            <button 
+              onClick={() => handleNavigation('#stories')}
+              className="block w-full text-left text-gray-800 hover:text-orange-red"
+            >
+              Their Stories
+            </button>
+            <button 
+              onClick={() => handleNavigation('#our-story')}
+              className="block w-full text-left text-gray-800 hover:text-orange-red"
+            >
+              Our Story
+            </button>
+            <button 
+              onClick={handleLogoClick}
               className="block w-full text-left text-gray-800 hover:text-orange-red"
             >
               Varnan
             </button>
             <button 
-              onClick={scrollToContact}
+              onClick={() => handleNavigation('#contact')}
               className="bg-orange-red text-white px-4 py-2 rounded-lg w-full text-left flex items-center space-x-2"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
