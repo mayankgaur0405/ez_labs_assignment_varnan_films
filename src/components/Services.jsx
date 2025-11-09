@@ -1,17 +1,22 @@
+import { Link } from 'react-router-dom';
+
 const Services = () => {
   const services = [
     {
       title: "Film Production",
+      slug: "film-production",
       image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&h=500&fit=crop",
       description: "Professional film production services"
     },
     {
       title: "Branding",
+      slug: "branding",
       image: "https://images.unsplash.com/photo-1558655146-364adaf1fcc9?w=400&h=500&fit=crop",
       description: "Brand identity and communication"
     },
     {
       title: "Art Curation",
+      slug: "art-curation",
       image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&h=500&fit=crop",
       description: "Art curation and exhibitions"
     },
@@ -33,9 +38,13 @@ const Services = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {services.map((service, index) => (
-            <div key={index} className="flex flex-col items-center">
+            <Link 
+              key={index} 
+              to={`/${service.slug}`}
+              className="flex flex-col items-center group"
+            >
               {/* Polaroid Style Card */}
-              <div className="relative transform hover:scale-105 transition-transform" style={{
+              <div className="relative transform group-hover:scale-105 transition-transform" style={{
                 transform: `rotate(${index === 0 ? '-3deg' : index === 1 ? '2deg' : '-2deg'})`
               }}>
                 {/* Tape */}
@@ -56,10 +65,10 @@ const Services = () => {
               </div>
               
               {/* Caption */}
-              <p className="text-gray-800 text-xl md:text-2xl font-serif mt-6 text-center">
+              <p className="text-gray-800 text-xl md:text-2xl font-serif mt-6 text-center group-hover:text-orange-red transition-colors">
                 {service.title}
               </p>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
