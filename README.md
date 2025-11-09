@@ -121,14 +121,38 @@ ezlabs/
 
 ## 🚢 Deployment
 
-1. Build the project:
+### Quick Deploy Options
+
+#### Option 1: Vercel (Recommended)
+1. Push your code to GitHub
+2. Go to [vercel.com](https://vercel.com) and sign in with GitHub
+3. Click "Add New Project" and import your repository
+4. Configure:
+   - Framework Preset: **Vite**
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+5. Click "Deploy"
+
+#### Option 2: Netlify
+1. Push your code to GitHub
+2. Go to [netlify.com](https://netlify.com) and sign in with GitHub
+3. Click "Add new site" → "Import an existing project"
+4. Configure:
+   - Build command: `npm run build`
+   - Publish directory: `dist`
+5. Click "Deploy site"
+
+#### Option 3: GitHub Pages
+1. Push your code to GitHub
+2. Go to repository Settings → Pages
+3. Source: Deploy from a branch → `main` / `dist` folder
+4. Or use the included GitHub Actions workflow (`.github/workflows/deploy.yml`)
+
+### Manual Build
 ```bash
 npm run build
 ```
-
-2. The `dist` folder will contain the production-ready files.
-
-3. Deploy to your preferred hosting service (Vercel, Netlify, etc.)
+The `dist` folder will contain the production-ready files.
 
 ## 📄 License
 
@@ -140,4 +164,16 @@ Built for EZ Labs Front-End Intern position assessment.
 
 ---
 
-**Note**: Make sure to update the API endpoint in the Contact component or `.env` file before deploying to production.
+## 📮 Postman Collection
+
+A Postman collection is included (`postman_collection.json`) for testing the contact form API:
+
+- **Endpoint**: `https://vernanbackend.ezlab.in/api/contact-us/`
+- **Method**: POST
+- **Import**: Import `postman_collection.json` into Postman to test the API
+
+The collection includes example requests and expected responses.
+
+---
+
+**Note**: The API endpoint is already configured in the Contact component. No environment variables needed.
