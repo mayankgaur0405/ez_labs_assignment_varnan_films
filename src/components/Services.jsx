@@ -1,81 +1,70 @@
-import { Link } from 'react-router-dom';
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import "../css/Services.css";
+import BGImg from "../assets/BGImg.png";
+import TapeImg from "../assets/Service2.png"; // masking tape
+import Frame1 from "../assets/ServiceFrame1.png"; // Film Production
+import Frame2 from "../assets/ServiceFrame2.png"; // Branding
+import Frame3 from "../assets/ServiceFrame3.png"; // Art Curation
+import NavbarImg from "../assets/Navbar.png";
+import Logo from "../assets/Frame.png";
+import Ornamental from "../assets/Service3.svg"; // ornamental bottom
+import BlueLine from "../assets/Service1.svg"; // blue underline between heading and images
 
-const Services = () => {
-  const services = [
-    {
-      title: "Film Production",
-      slug: "film-production",
-      image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&h=500&fit=crop",
-      description: "Professional film production services"
-    },
-    {
-      title: "Branding",
-      slug: "branding",
-      image: "https://images.unsplash.com/photo-1558655146-364adaf1fcc9?w=400&h=500&fit=crop",
-      description: "Brand identity and communication"
-    },
-    {
-      title: "Art Curation",
-      slug: "art-curation",
-      image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&h=500&fit=crop",
-      description: "Art curation and exhibitions"
-    },
-  ];
+export default function Services() {
+  const navigate = useNavigate();
+
+  const ServicePolaroid = ({ src, alt, customClass, onClick }) => (
+    <div className={`service-polaroid ${customClass}`} onClick={onClick}>
+      <img src={TapeImg} alt="Masking Tape" className="tape" />
+      <img src={src} alt={alt} className="polaroid-img" />
+    </div>
+  );
 
   return (
-    <section id="services" className="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
-      <div className="container mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-gray-800 mb-4">
-            The storyboard reveals the breadth of our craft.
-          </h2>
-          <div className="flex justify-center">
-            <svg className="w-40 h-3" viewBox="0 0 160 12" fill="none">
-              <path d="M0 6 Q40 0 80 6 T160 6" stroke="#3F51B5" strokeWidth="3" fill="none" strokeLinecap="round"/>
-            </svg>
-          </div>
-        </div>
+    <div
+      id="services"
+      className="services-bg"
+      style={{ backgroundImage: `url(${BGImg})` }}
+    >
+      {/* Navbar */}
+      <img src={NavbarImg} alt="Navbar" className="navbar-bg" />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-          {services.map((service, index) => (
-            <Link 
-              key={index} 
-              to={`/${service.slug}`}
-              className="flex flex-col items-center group"
-            >
-              {/* Polaroid Style Card */}
-              <div className="relative transform group-hover:scale-105 transition-transform" style={{
-                transform: `rotate(${index === 0 ? '-3deg' : index === 1 ? '2deg' : '-2deg'})`
-              }}>
-                {/* Tape */}
-                <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 z-10">
-                  <div className="w-16 h-4 bg-gray-200 opacity-80 rounded-sm"></div>
-                </div>
-                
-                {/* Polaroid Frame */}
-                <div className="bg-white p-4 shadow-2xl rounded-sm">
-                  <div className="w-full h-64 md:h-80 bg-gray-200 rounded-sm overflow-hidden">
-                    <img 
-                      src={service.image} 
-                      alt={service.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-              
-              {/* Caption */}
-              <p className="text-gray-800 text-xl md:text-2xl font-serif mt-6 text-center group-hover:text-orange-red transition-colors">
-                {service.title}
-              </p>
-            </Link>
-          ))}
-        </div>
+      {/* Logo now visible below navbar */}
+      <img src={Logo} alt="V Films Logo" className="company-logo" />
+
+      {/* Heading */}
+      <p className="services-text">
+        The storyboard reveals the breadth of our craft.
+      </p>
+
+      {/* Blue underline line */}
+      <img src={BlueLine} alt="Underline" className="services-underline" />
+
+      {/* Frames Row */}
+      <div className="services-frames-row">
+        <ServicePolaroid
+          src={Frame1}
+          alt="Film Production"
+          customClass="frame-left"
+          onClick={() => navigate("/film-production")}
+        />
+        <ServicePolaroid
+          src={Frame2}
+          alt="Branding"
+          customClass="frame-center"
+          onClick={() => navigate("/branding")}
+        />
+        <ServicePolaroid
+          src={Frame3}
+          alt="Art Curation"
+          customClass="frame-right"
+          onClick={() => navigate("/art-curation")}
+        />
       </div>
-    </section>
+
+      {/* Ornamental bottom border */}
+      <img src={Ornamental} alt="Bottom Decoration" className="bottom-decoration" />
+    </div>
   );
-};
-
-export default Services;
-
-
+}

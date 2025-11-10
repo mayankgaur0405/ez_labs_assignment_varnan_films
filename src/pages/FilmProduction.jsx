@@ -1,127 +1,329 @@
-import { Link } from 'react-router-dom';
-import Header from '../components/Header';
+import React from "react";
 
-const FilmProduction = () => {
+import "../css/Pages.css";
+
+import BGImg from "../assets/BGImg.png";
+
+import Film1 from "../assets/film1.png"; 
+
+import Service1 from "../assets/Service1.svg"; 
+
+import Back from "../assets/Back.png"; 
+
+import Camera1 from "../assets/Camera 01.svg"; 
+
+import Camera2 from "../assets/Camera 02.svg";
+
+import Camera3 from "../assets/Camera 03.svg";
+
+import Camera4 from "../assets/Camera 04.svg"; 
+
+import Arrow from "../assets/Arrow.svg"; 
+
+import NavbarImg from "../assets/Navbar.png";
+
+import Frame from "../assets/Frame.png";
+
+import { useNavigate } from "react-router-dom";
+
+export default function FilmProduction() {
+
+  const navigate = useNavigate();
+
   return (
-    <div className="min-h-screen">
-      <Header />
-      <main className="pt-24 pb-12 px-4 sm:px-6 lg:px-8">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            {/* Left Side - Back Button and Image */}
-            <div className="space-y-6">
-              <Link 
-                to="/" 
-                className="inline-flex items-center space-x-2 border-2 border-coral rounded-lg px-4 py-2 text-gray-800 hover:bg-coral hover:text-white transition-colors"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-                <span>Back</span>
-              </Link>
 
-              {/* Main Image */}
-              <div className="bg-white p-4 shadow-2xl rounded-lg">
-                <img 
-                  src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&h=800&fit=crop" 
-                  alt="Film Production"
-                  className="w-full h-auto rounded-lg"
-                />
-              </div>
-              
-              <p className="text-gray-800 text-2xl md:text-3xl font-serif text-center lg:text-left">
-                Film Production
-              </p>
-            </div>
+    
 
-            {/* Right Side - Content */}
-            <div className="space-y-8">
-              {/* Quote */}
-              <div className="text-center lg:text-left">
-                <p className="text-2xl md:text-3xl lg:text-4xl font-serif text-gray-800 italic mb-2">
-                  "Filmmaking is a chance to live many lifetimes."
-                </p>
-                <p className="text-lg md:text-xl text-gray-600 mb-4">- Robert Altman</p>
-                <svg className="w-48 h-4 mx-auto lg:mx-0" viewBox="0 0 192 16" fill="none">
-                  <path d="M0 8 Q48 0 96 8 T192 8" stroke="#3F51B5" strokeWidth="3" fill="none" strokeLinecap="round"/>
-                </svg>
-              </div>
+    <div
 
-              {/* Main Text */}
-              <div className="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed font-serif">
-                <p>
-                  Who says films are just an escape?<br />
-                  We see them as a way to live many lives - to<br />
-                  feel, to explore, and to tell stories that stay.<br />
-                  And with each film, we carry new memories<br />
-                  and new reasons to keep creating.
-                </p>
-                
-                <div>
-                  <p className="font-semibold mb-3">V crafts:</p>
-                  <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li>Documentaries</li>
-                    <li>Corporate Videos</li>
-                    <li>2D Animation Videos</li>
-                    <li>3D Animation Videos</li>
-                  </ul>
-                </div>
-              </div>
+    className="relative w-screen h-screen overflow-hidden flex flex-col items-center justify-start"
 
-              {/* Explore Now Button */}
-              <div className="flex items-center space-x-2 text-orange-red cursor-pointer group">
-                <span className="text-lg md:text-xl font-medium">Explore Now</span>
-                <svg className="w-6 h-6 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </div>
-            </div>
-          </div>
+    style={{
 
-          {/* Decorative Icons */}
-          <div className="relative mt-16">
-            {/* Film Projector - Top Right */}
-            <div className="absolute top-0 right-0 opacity-60">
-              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="20" y="30" width="40" height="30" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <circle cx="40" cy="45" r="8" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="15" y="35" width="5" height="20" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-              </svg>
-            </div>
+      backgroundImage: `url(${BGImg})`,
 
-            {/* Camera - Bottom Left */}
-            <div className="absolute bottom-0 left-0 opacity-60">
-              <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="15" y="20" width="30" height="25" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <circle cx="30" cy="32" r="8" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="20" y="10" width="20" height="5" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-              </svg>
-            </div>
+      backgroundSize: "cover",
 
-            {/* Camcorder - Middle Right */}
-            <div className="absolute top-1/2 right-20 opacity-60">
-              <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="20" y="25" width="30" height="20" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="25" y="30" width="20" height="10" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="45" y="28" width="8" height="14" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-              </svg>
-            </div>
+      backgroundPosition: "center",
 
-            {/* Tripod - Bottom Right */}
-            <div className="absolute bottom-0 right-0 opacity-60">
-              <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="25" y1="10" x2="25" y2="40" stroke="#3F51B5" strokeWidth="2"/>
-                <line x1="10" y1="40" x2="40" y2="40" stroke="#3F51B5" strokeWidth="2"/>
-                <line x1="10" y1="40" x2="25" y2="30" stroke="#3F51B5" strokeWidth="2"/>
-                <line x1="40" y1="40" x2="25" y2="30" stroke="#3F51B5" strokeWidth="2"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </main>
+      backgroundRepeat: "no-repeat",
+
+    }}
+
+  >
+
+    <div />
+
+{/* Navbar background image */}
+
+<img
+
+  src={NavbarImg}
+
+  alt="Navbar"
+
+  className="w-full h-auto z-10"
+
+/>
+
+{/* Company logo */}
+
+<img
+
+  src={Frame}
+
+  alt="V Films Logo"
+
+  className="absolute top-[15px] left-[40px] company-logo z-20"
+
+/>
+
+      {/* Top-left Back button */}
+
+      <img
+
+        src={Back}
+
+        alt="Back Button"
+        className="page-back-button"
+        style={{
+
+          position: "absolute",
+
+          width: "6%",
+
+          minWidth: "100px",
+
+          top: "13%",
+
+          left: "10%",
+
+          cursor: "pointer",
+
+          zIndex: 10,
+
+        }}
+
+        onClick={() => navigate("/")} 
+
+      />
+
+      {/* Heading */}
+
+      <h1
+        className="page-heading"
+        style={{
+
+          position: "absolute",
+
+          top: "3%",
+
+          left: "50%",
+
+          transform: "translateX(-50%)",
+
+          fontFamily: "Halant, serif",
+
+          fontWeight: 400,
+
+          fontSize: "1.5vw",
+
+          textAlign: "center",
+
+          color: "#000",
+
+          width: "60%",
+
+          lineHeight: 1.2,
+
+        }}
+
+      >
+
+        "Filmmaking is a chance to live many lifetimes." – Robert Altman
+
+      </h1>
+
+      {/* Underline image */}
+
+      <img
+
+        src={Service1}
+
+        alt="Underline"
+        className="page-underline"
+        style={{
+
+          position: "absolute",
+
+          top: "8%",
+
+          left: "50%",
+
+          transform: "translateX(-50%)",
+
+          width: "50%",
+
+          height: "auto",
+
+        }}
+
+      />
+
+      {/* Left-side image */}
+
+      <img
+
+        src={Film1}
+
+        alt="Film Side"
+        className="page-side-image"
+        style={{
+
+          position: "absolute",
+
+          left: "15%",
+
+          top: "50%",
+
+          transform: "translateY(-50%)",
+
+          width: "25%",
+
+          height: "auto",
+
+        }}
+
+      />
+
+      {/* Right-side text */}
+
+      <p
+        className="page-text"
+        style={{
+
+          position: "absolute",
+
+          right: "30%",
+
+          top: "25%",
+
+          width: "25%",
+
+          fontFamily: "Instrument Sans, sans-serif",
+
+          fontWeight: 400,
+
+          fontSize: "0.75vw",
+
+          lineHeight: "1.2vw",
+
+          color: "#000",
+
+        }}
+
+      >
+
+        Who says films are just an escape? <br />
+
+        We see them as a way to live many lives – to feel, to explore, and to tell stories that stay. <br />
+
+        And with each film, we carry new memories and new reasons to keep creating. <br /><br />
+
+        <strong>V crafts:</strong> <br />
+
+        • Documentaries <br />
+
+        • Corporate Videos <br />
+
+        • 2D Animation Videos <br />
+
+        • 3D Animation Videos
+
+      </p>
+
+      {/* Explore Now + Arrow */}
+
+      <div
+
+        style={{
+
+          position: "absolute",
+
+          bottom: "5%",
+
+          left: "50%",
+
+          transform: "translateX(-50%)",
+
+          display: "flex",
+
+          alignItems: "center",
+
+          gap: "10px",
+
+        }}
+
+      >
+
+        <span
+          className="page-explore-now"
+          style={{
+
+            fontFamily: "Instrument Sans, sans-serif",
+
+            fontSize: "0.75vw",
+
+            color: "#000",
+
+          }}
+
+        >
+
+          Explore Now
+
+        </span>
+
+        <img src={Arrow} alt="Arrow" className="page-arrow" style={{ width: "2.25vw", height: "auto" }} />
+
+      </div>
+
+      {/* Right-side camera images */}
+
+      <img src={Camera1} alt="Camera 1" className="page-decorative-icon" style={{ position: "absolute", width: "6%", top: "15%", right: "10%" }} />
+
+      <img src={Camera2} alt="Camera 2" className="page-decorative-icon" style={{ position: "absolute", width: "5%", top: "60%", right: "12%" }} />
+
+      <img src={Camera3} alt="Camera 3" className="page-decorative-icon" style={{ position: "absolute", width: "6%", top: "45%", right: "25%" }} />
+
+      {/* Bottom-left camera */}
+
+      <img src={Camera4} alt="Camera 4" className="page-decorative-icon" style={{ position: "absolute", width: "6%", bottom: "5%", left: "5%" }} />
+
+      {/* Footer Scroll Bar */}
+
+  <div
+
+        className="absolute bottom-[30px] left-[65px] rounded-[6px] animate-scrollbar"
+
+        style={{
+
+          width: "200px",
+
+          height: "12px",
+
+          background: "#FDD0C1",
+
+          zIndex: 40,
+
+          left: "410px", // change this value to move it horizontally
+
+        }}
+
+      ></div> 
+
     </div>
+
   );
-};
 
-export default FilmProduction;
-
+}

@@ -2,10 +2,10 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
+import AboutTeam from '../components/AboutTeam';
 import About from '../components/About';
-import Statistics from '../components/Statistics';
 import Services from '../components/Services';
-import Video from '../components/Video';
+import Portfolio from '../components/Portfolio';
 import Contact from '../components/Contact';
 
 const Home = () => {
@@ -32,10 +32,10 @@ const Home = () => {
       <Header />
       <main>
         <Hero />
+        <AboutTeam />
         <About />
-        <Statistics />
         <Services />
-        <Video />
+        <Portfolio />
         <Contact />
       </main>
     </div>

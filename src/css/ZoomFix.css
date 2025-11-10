@@ -1,0 +1,361 @@
+/* Zoom Level Fixes - Prevents layout destruction at >100% zoom */
+
+/* Container constraints for all pages */
+.page-container,
+section,
+main {
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Fix for Video/Portfolio component overlapping bars */
+.video-center,
+.portfolio-center {
+  position: relative !important;
+  z-index: 30 !important;
+  background: transparent !important;
+}
+
+.video-left,
+.portfolio-left {
+  z-index: 15 !important;
+}
+
+.video-heading,
+.portfolio-heading {
+  z-index: 25 !important;
+}
+
+/* Remove overlapping white bars - these might be decorative elements */
+.video-corner-top-right,
+.video-corner-bottom-left,
+.portfolio-corner-top-right,
+.portfolio-corner-bottom-left {
+  z-index: 1 !important;
+  opacity: 0.15 !important;
+  pointer-events: none !important;
+}
+
+.video-corner-top-left,
+.video-corner-bottom-right,
+.portfolio-corner-top-left,
+.portfolio-corner-bottom-right {
+  z-index: 1 !important;
+  opacity: 0.3 !important;
+  pointer-events: none !important;
+}
+
+/* Ensure video container doesn't have overlapping elements */
+#stories,
+[id="stories"] {
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+#stories > img {
+  max-width: 100% !important;
+}
+
+/* Prevent logo duplication/overlap */
+.company-logo {
+  position: absolute !important;
+  z-index: 100 !important;
+}
+
+/* Hide duplicate logos in Hero - Header already has logo */
+#root > div > div:first-child .company-logo,
+main > div:first-child .company-logo {
+  display: none !important;
+}
+
+/* Ensure header logo is visible */
+header img[alt*="Logo"],
+header img[alt*="logo"],
+header .company-logo {
+  z-index: 200 !important;
+  display: block !important;
+}
+
+/* Ensure video player doesn't get covered */
+video,
+iframe[src*="youtube"],
+iframe[src*="vimeo"] {
+  position: relative !important;
+  z-index: 20 !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* Fix absolute positioned elements to respect viewport */
+[style*="position: absolute"][style*="left"],
+[style*="position: absolute"][style*="right"] {
+  max-width: calc(100vw - 20px) !important;
+}
+
+[style*="position: absolute"][style*="top"],
+[style*="position: absolute"][style*="bottom"] {
+  max-height: calc(100vh - 20px) !important;
+}
+
+/* Scale down large images on zoom */
+img[style*="width: 700px"],
+img[style*="width: 600px"],
+img[style*="width: 500px"] {
+  max-width: 60vw !important;
+  height: auto !important;
+}
+
+img[style*="width: 400px"],
+img[style*="width: 300px"] {
+  max-width: 40vw !important;
+  height: auto !important;
+}
+
+/* Text scaling with zoom */
+[style*="fontSize: 2vw"],
+[style*="font-size: 2vw"] {
+  font-size: clamp(1rem, 2vw, 1.5rem) !important;
+}
+
+[style*="fontSize: 1.5vw"],
+[style*="font-size: 1.5vw"] {
+  font-size: clamp(0.875rem, 1.5vw, 1.25rem) !important;
+}
+
+[style*="fontSize: 1vw"],
+[style*="font-size: 1vw"] {
+  font-size: clamp(0.75rem, 1vw, 1rem) !important;
+}
+
+/* Prevent elements from going off-screen on zoom */
+[style*="left: 800px"],
+[style*="left: 1000px"],
+[style*="left: 1200px"] {
+  left: auto !important;
+  right: 5% !important;
+  max-width: 45vw !important;
+}
+
+[style*="right: 430px"],
+[style*="right: 600px"] {
+  right: 5% !important;
+  max-width: 45vw !important;
+}
+
+/* Services section - ensure all 3 frames are visible */
+@media (min-width: 1400px) {
+  .services-frame1,
+  .services-frame2,
+  .services-frame3 {
+    position: absolute !important;
+    display: block !important;
+  }
+}
+
+@media (max-width: 1399px) {
+  .services-frame1,
+  .services-frame2,
+  .services-frame3 {
+    position: relative !important;
+    display: inline-block !important;
+    margin: 0 2% !important;
+    max-width: 28% !important;
+  }
+}
+
+/* Statistics - prevent image overflow */
+.aboutus1-image-container {
+  max-width: 50vw !important;
+  right: 0 !important;
+}
+
+.aboutus2-image {
+  max-width: 35vw !important;
+}
+
+/* About Team - scale decorative elements */
+.group9-image,
+.group2-image {
+  max-width: 45vw !important;
+}
+
+.IndiaGate {
+  max-width: 35vw !important;
+}
+
+.BrandingExperts {
+  max-width: 20vw !important;
+}
+
+/* Contact - prevent form overflow */
+.contact-form-container {
+  max-width: 45vw !important;
+  margin-right: 5% !important;
+}
+
+/* Hero - scale mandala and logo */
+[style*="width: 424px"][style*="height: 424px"] {
+  max-width: 35vw !important;
+  max-height: 35vh !important;
+}
+
+/* Ensure all containers respect viewport */
+div[class*="relative"][class*="w-screen"] {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+/* Fix for hamburger menu on mobile */
+@media (max-width: 768px) {
+  header nav {
+    max-width: 100vw !important;
+  }
+}
+
+/* Prevent horizontal scroll on any zoom level */
+html, body {
+  overflow-x: hidden !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+}
+
+/* Additional zoom-specific fixes */
+@media (min-resolution: 1.25dppx) {
+  /* High DPI / Zoomed screens */
+  * {
+    max-width: 100vw;
+  }
+  
+  [style*="position: absolute"] {
+    max-width: calc(100vw - 40px) !important;
+  }
+}
+
+/* Prevent elements from breaking out of viewport on zoom */
+div[class*="w-screen"],
+section[class*="w-screen"],
+main[class*="w-screen"] {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  max-width: 100vw !important;
+  position: relative !important;
+}
+
+/* Fix for all page components */
+[id="services"],
+[id="stories"],
+[id="our-story"],
+[id="contact"],
+[id="statistics"] {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+  position: relative !important;
+}
+
+/* Ensure images scale properly on zoom */
+img {
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+/* Fix for viewport units on zoom */
+[style*="vw"],
+[style*="vh"] {
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+}
+
+/* Stronger zoom protection - use CSS containment */
+div[class*="relative"][class*="w-screen"],
+div[class*="relative"][class*="w-full"] {
+  contain: layout style paint !important;
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+
+/* Fix absolute positioning on zoom */
+[style*="position: absolute"][style*="left: 800px"],
+[style*="position: absolute"][style*="left: 1000px"],
+[style*="position: absolute"][style*="left: 1200px"],
+[style*="position: absolute"][style*="right: 430px"],
+[style*="position: absolute"][style*="right: 600px"] {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  max-width: 90vw !important;
+  margin: 0 auto !important;
+}
+
+@media (min-width: 1400px) {
+  [style*="position: absolute"][style*="left: 800px"],
+  [style*="position: absolute"][style*="left: 1000px"],
+  [style*="position: absolute"][style*="left: 1200px"] {
+    position: absolute !important;
+    left: auto !important;
+    right: 5% !important;
+  }
+}
+
+/* Hero specific - prevent paragraph from going off screen */
+div[style*="top: 300px"][style*="left: 90px"] {
+  max-width: 40vw !important;
+  left: 5% !important;
+  right: auto !important;
+}
+
+/* Mandala container - ensure it doesn't overflow */
+div[style*="width: 424px"][style*="height: 424px"] {
+  max-width: 35vw !important;
+  max-height: 35vh !important;
+  left: 2% !important;
+}
+
+/* Right side text - prevent overflow */
+div[style*="right: 113px"] {
+  right: 5% !important;
+  max-width: 45vw !important;
+}
+
+/* Contact form - prevent overflow at 100% zoom */
+.contact-form-heading {
+  max-width: 90vw !important;
+}
+
+.contact-info-text {
+  max-width: 40vw !important;
+  word-wrap: break-word !important;
+}
+
+/* Contact form container - responsive at 100% zoom */
+.contact-form-container {
+  max-width: min(500px, 45vw) !important;
+  width: 100% !important;
+}
+
+/* Contact form inputs - responsive */
+.contact-form-container input,
+.contact-form-container textarea {
+  width: 100% !important;
+  max-width: 100% !important;
+  font-size: clamp(12px, 1.1vw, 14px) !important;
+}
+
+/* Contact decorative images - scale with zoom */
+.contact-decorative-top {
+  max-width: 25vw !important;
+  max-height: 30vh !important;
+}
+
+.contact-decorative-bottom {
+  max-width: 22vw !important;
+  max-height: 35vh !important;
+}
+
+/* Contact form section - prevent overflow */
+section[class*="flex"][class*="justify-end"] {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+}
+

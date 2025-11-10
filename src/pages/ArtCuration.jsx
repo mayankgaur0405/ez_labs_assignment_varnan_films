@@ -1,131 +1,276 @@
-import { Link } from 'react-router-dom';
-import Header from '../components/Header';
+import React from "react";
 
-const ArtCuration = () => {
+import "../css/Pages.css";
+
+import BGImg from "../assets/BGImg.png";
+
+import ArtFrame from "../assets/ArtFrame.png"; 
+
+import Service1 from "../assets/Service1.svg"; 
+
+import Back from "../assets/Back.png"; 
+
+import Art2 from "../assets/Art2.svg"; 
+
+import Art4 from "../assets/Art4.svg";
+
+import Art3 from "../assets/Art3.svg";
+
+import Art1 from "../assets/Art1.svg"; 
+
+import Arrow from "../assets/Arrow.svg"; 
+
+import NavbarImg from "../assets/Navbar.png";
+
+import Frame from "../assets/Frame.png";
+
+import { useNavigate } from "react-router-dom";     
+
+export default function ArtCuration() {
+
+  const navigate = useNavigate();
+
   return (
-    <div className="min-h-screen">
-      <Header />
-      <main className="pt-24 pb-12 px-4 sm:px-6 lg:px-8">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            {/* Left Side - Back Button and Image */}
-            <div className="space-y-6">
-              <Link 
-                to="/" 
-                className="inline-flex items-center space-x-2 border-2 border-coral rounded-lg px-4 py-2 text-gray-800 hover:bg-coral hover:text-white transition-colors"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-                <span>Back</span>
-              </Link>
 
-              {/* Main Image */}
-              <div className="bg-white p-4 shadow-2xl rounded-lg">
-                <img 
-                  src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600&h=800&fit=crop" 
-                  alt="Art Curation"
-                  className="w-full h-auto rounded-lg"
-                />
-              </div>
-              
-              <p className="text-gray-800 text-2xl md:text-3xl font-serif text-center lg:text-left">
-                Art Curation
-              </p>
-            </div>
+    <div
 
-            {/* Right Side - Content */}
-            <div className="space-y-8">
-              {/* Quote */}
-              <div className="text-center lg:text-left">
-                <p className="text-2xl md:text-3xl lg:text-4xl font-serif text-gray-800 italic mb-2">
-                  "V take art where it belongs, to the people."
-                </p>
-                <p className="text-lg md:text-xl text-gray-600 mb-4">– Vernita Verma</p>
-                <svg className="w-48 h-4 mx-auto lg:mx-0" viewBox="0 0 192 16" fill="none">
-                  <path d="M0 8 Q48 0 96 8 T192 8" stroke="#3F51B5" strokeWidth="3" fill="none" strokeLinecap="round"/>
-                </svg>
-              </div>
+    className="relative w-screen h-screen overflow-hidden flex flex-col items-center justify-start"
 
-              {/* Main Text */}
-              <div className="space-y-6 text-gray-800 text-base md:text-lg leading-relaxed font-serif">
-                <p>
-                  Art isn't meant to sit on distant walls - it's meant to breathe, to travel, to belong. Through every festival, every performance, and every gathering, we help stories find their stage and their people.
-                </p>
-                
-                <div>
-                  <p className="font-semibold mb-3">V curates:</p>
-                  <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li>Art Festivals</li>
-                    <li>Live Performances</li>
-                    <li>Community Events</li>
-                    <li>Cultural Storytelling</li>
-                  </ul>
-                </div>
-              </div>
+    style={{
 
-              {/* Explore Now Button */}
-              <div className="flex items-center space-x-2 text-orange-red cursor-pointer group">
-                <span className="text-lg md:text-xl font-medium">Explore Now</span>
-                <svg className="w-6 h-6 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </div>
-            </div>
-          </div>
+      backgroundImage: `url(${BGImg})`,
 
-          {/* Decorative Icons */}
-          <div className="relative mt-16">
-            {/* Framed Picture - Top Right */}
-            <div className="absolute top-0 right-0 opacity-60">
-              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="15" y="15" width="50" height="40" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="20" y="20" width="40" height="30" stroke="#3F51B5" strokeWidth="1.5" fill="none"/>
-                <path d="M30 30 Q40 25 50 30" stroke="#3F51B5" strokeWidth="1.5" fill="none"/>
-                <circle cx="45" cy="20" r="3" fill="#3F51B5"/>
-              </svg>
-            </div>
+      backgroundSize: "cover",
 
-            {/* Grid Icon - Middle Right */}
-            <div className="absolute top-1/2 right-20 opacity-60">
-              <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="15" y="15" width="12" height="12" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="30" y="15" width="12" height="12" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="45" y="15" width="12" height="12" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="15" y="30" width="12" height="12" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="30" y="30" width="12" height="12" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="45" y="30" width="12" height="12" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="15" y="45" width="12" height="12" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="30" y="45" width="12" height="12" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="45" y="45" width="12" height="12" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-              </svg>
-            </div>
+      backgroundPosition: "center",
 
-            {/* Tent/Stage Icon - Bottom Right */}
-            <div className="absolute bottom-0 right-0 opacity-60">
-              <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20 40 L35 20 L50 40" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <rect x="15" y="40" width="40" height="5" fill="#E53935"/>
-                <path d="M20 45 L35 30 L50 45" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-              </svg>
-            </div>
+      backgroundRepeat: "no-repeat",
 
-            {/* Hand with Shapes - Bottom Left */}
-            <div className="absolute bottom-0 left-0 opacity-60">
-              <svg width="65" height="65" viewBox="0 0 65 65" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20 50 Q25 40 30 50 Q35 40 40 50" stroke="#3F51B5" strokeWidth="2" fill="none" strokeLinecap="round"/>
-                <rect x="35" y="25" width="12" height="12" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <circle cx="25" cy="20" r="6" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <path d="M45 20 L50 25 L45 30 L40 25 Z" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-                <path d="M30 30 Q35 25 40 30" stroke="#3F51B5" strokeWidth="2" fill="none"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </main>
+    }}
+
+  >
+
+    <div />
+
+{/* Navbar background image */}
+
+<img
+
+  src={NavbarImg}
+
+  alt="Navbar"
+
+  className="w-full h-auto z-10"
+
+/>
+
+{/* Company logo */}
+
+<img
+
+  src={Frame}
+
+  alt="V Films Logo"
+
+  className="absolute top-[15px] left-[40px] company-logo z-20"
+
+/>
+
+      {/* Top-left Back button */}
+
+      <img
+
+        src={Back}
+
+        alt="Back Button"
+        className="page-back-button absolute z-20 cursor-pointer"
+
+        style={{ top: "13%", left: "10%", width: "6%", minWidth: "100px" }}
+
+        onClick={() => navigate("/")} 
+
+      />
+
+      {/* Heading */}
+
+      <h1
+        className="page-heading absolute text-center z-20"
+
+        style={{
+
+          top: "3%",
+
+          left: "50%",
+
+          transform: "translateX(-50%)",
+
+          fontFamily: "Halant, serif",
+
+          fontWeight: 400,
+
+          fontSize: "1.725vw",
+
+          lineHeight: 1.2,
+
+          color: "#000",
+
+          width: "60%",
+
+        }}
+
+        
+
+      >
+
+        "V take art where it belongs, to the people." - Vernita Verma
+
+      </h1>
+
+      {/* Underline */}
+
+      <img
+
+        src={Service1}
+
+        alt="Underline"
+        className="page-underline absolute z-10"
+
+        style={{
+
+          top: "8%",
+
+          left: "50%",
+
+          transform: "translateX(-50%)",
+
+          width: "50%",
+
+          height: "auto",
+
+        }}
+
+      />
+
+      {/* Left-side image */}
+
+      <img
+
+        src={ArtFrame}
+
+        alt="Art Side"
+        className="page-side-image absolute z-10"
+
+        style={{
+
+          left: "15%",
+
+          top: "50%",
+
+          transform: "translateY(-50%)",
+
+          width: "25%",
+
+          height: "auto",
+
+        }}
+
+      />
+
+      {/* Right-side text */}
+
+      <p
+        className="page-text absolute text-black z-20"
+
+        style={{
+
+          right: "25%",
+
+          top: "25%",
+
+          width: "30%",
+
+          fontFamily: "Instrument Sans, sans-serif",
+
+          fontWeight: 400,
+
+          fontSize: "1.125vw",
+
+          lineHeight: "1.5vw",
+
+        }}
+
+      >
+
+        Art isn't meant to sit on distant walls - it's meant to breathe, to travel, to belong. Through every festival, every performance, and every gathering, we help stories find their stage and their people. <br /><br />
+
+        <strong>V curates:</strong> <br />
+
+        • Art Festivals <br />
+
+        • Live Performances <br />
+
+        • Community Events <br />
+
+        • Cultural Storytelling
+
+      </p>
+
+      {/* Explore Now + Arrow */}
+
+      <div
+
+        className="absolute flex items-center gap-2 z-20"
+
+        style={{ bottom: "5%", left: "50%", transform: "translateX(-50%)" }}
+
+      >
+
+        <span className="page-explore-now" style={{ fontSize: "1.125vw", fontFamily: "Instrument Sans, sans-serif", color: "#000" }}>
+
+          Explore Now
+
+        </span>
+
+        <img src={Arrow} alt="Arrow" className="page-arrow" style={{ width: "2.25vw", height: "auto" }} />
+
+      </div>
+
+      {/* Right-side art images */}
+
+      <img src={Art2} alt="Art 2" className="page-decorative-icon" style={{ position: "absolute", width: "6%", top: "15%", right: "10%" }} />
+
+      <img src={Art4} alt="Art 4" className="page-decorative-icon" style={{ position: "absolute", width: "5%", top: "60%", right: "12%" }} />
+
+      <img src={Art3} alt="Art 3" className="page-decorative-icon" style={{ position: "absolute", width: "6%", top: "45%", right: "25%" }} />
+
+      {/* Bottom-left art image */}
+
+      <img src={Art1} alt="Art 1" className="page-decorative-icon" style={{ position: "absolute", width: "6%", bottom: "5%", left: "5%" }} />
+
+      {/* Footer Scroll Bar */}
+
+  <div
+
+        className="absolute bottom-[30px] left-[65px] rounded-[6px] animate-scrollbar"
+
+        style={{
+
+          width: "200px",
+
+          height: "12px",
+
+          background: "#FDD0C1",
+
+          zIndex: 40,
+
+          left: "410px", // change this value to move it horizontally
+
+        }}
+
+      ></div> 
+
     </div>
+
   );
-};
 
-export default ArtCuration;
-
+}

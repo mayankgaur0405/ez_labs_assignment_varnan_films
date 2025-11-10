@@ -1,67 +1,281 @@
-const Hero = () => {
+import React from "react";
+
+import "../css/Hero.css";
+
+
+
+import NavbarImg from "../assets/Navbar.png";
+
+import HeroMandala from "../assets/HeroMandala.png";
+
+import VFilmsLogo from "../assets/vfilms_logo.png";
+
+import HomeImg from "../assets/HomeImg.png";
+
+import BGImg from "../assets/BGImg.png";
+
+
+
+
+export default function Hero() {
+
   return (
-    <section className="min-h-screen flex items-center justify-center relative pt-24 pb-12 px-4 sm:px-6 lg:px-8">
-      {/* Mandala Background - Left Side */}
-      <div className="absolute left-0 top-0 w-1/2 h-full overflow-hidden opacity-40 -z-0">
-        <svg className="w-full h-full" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* Outer circle */}
-          <circle cx="300" cy="300" r="280" stroke="#F0A89B" strokeWidth="2" fill="none" opacity="0.4"/>
-          {/* Inner decorative patterns */}
-          <circle cx="300" cy="300" r="200" stroke="#F0A89B" strokeWidth="1.5" fill="none" opacity="0.3"/>
-          <circle cx="300" cy="300" r="120" stroke="#F0A89B" strokeWidth="1" fill="none" opacity="0.3"/>
-          {/* Petal-like patterns */}
-          {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => {
-            const rad = (angle * Math.PI) / 180;
-            const x1 = 300 + 200 * Math.cos(rad);
-            const y1 = 300 + 200 * Math.sin(rad);
-            const x2 = 300 + 280 * Math.cos(rad);
-            const y2 = 300 + 280 * Math.sin(rad);
-            return (
-              <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#F0A89B" strokeWidth="1.5" opacity="0.4"/>
-            );
-          })}
-          {/* Floral patterns */}
-          <path d="M300 20 Q350 100 300 180 Q250 100 300 20" stroke="#F0A89B" strokeWidth="1.5" fill="none" opacity="0.4"/>
-          <path d="M300 420 Q350 500 300 580 Q250 500 300 420" stroke="#F0A89B" strokeWidth="1.5" fill="none" opacity="0.4"/>
-        </svg>
+
+    <div
+
+      className="relative min-h-screen w-full overflow-hidden flex flex-col items-center justify-start"
+
+      style={{
+
+        backgroundImage: `url(${BGImg})`,
+
+        backgroundSize: "cover",
+
+        backgroundPosition: "center",
+
+        backgroundRepeat: "no-repeat",
+
+      }}
+
+    >
+
+          <div >
+
+  {/* Navbar background image */}
+
+  <img
+
+    src={NavbarImg}
+
+    alt="Navbar"
+
+    className="w-full h-auto z-10"
+
+  />
+
+</div>
+
+      {/* Background Texture Overlay */}
+
+      <div className="absolute inset-0 bg-texture opacity-70 z-10"></div>
+
+
+
+      {/* Left Side: Mandala + V Films Logo */}
+
+      <div
+
+        className="absolute flex flex-col items-center justify-center"
+
+        style={{
+
+          width: "min(424px, 35vw)",
+
+          height: "min(424px, 35vh)",
+
+          top: "50%",
+
+          left: "max(38px, 2%)",
+
+          transform: "translateY(-50%)",
+
+          zIndex: 20,
+
+          maxWidth: "35vw",
+
+          maxHeight: "35vh"
+
+        }}
+
+      >
+
+        {/* Mandala behind */}
+
+        <img
+
+          src={HeroMandala}
+
+          alt="Mandala Background"
+
+          className="absolute w-full h-full object-contain"
+
+          style={{
+
+            zIndex: 10,
+
+            opacity: 0.3,
+
+            filter:
+
+              "brightness(40%) sepia(100%) hue-rotate(-20deg) saturate(500%)",
+
+          }}
+
+        />
+
+
+
+        {/* V Films Logo above */}
+
+        <img
+
+          src={VFilmsLogo}
+
+          alt="V Films Logo"
+
+          className="relative w-[300px] h-auto"
+          style={{ maxWidth: "25vw", height: "auto", zIndex: 50 }}
+
+        />
+
       </div>
 
-      <div className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center relative z-10">
-        {/* Left Side - Logo Overlay on Mandala */}
-        <div className="flex items-center justify-center lg:justify-start relative">
-          <div className="relative z-20">
-            <div className="text-7xl md:text-8xl lg:text-9xl font-bold">
-              <span className="text-orange-red">✓</span>
-              <span className="text-gray-800">Films</span>
-            </div>
-          </div>
-        </div>
 
-        {/* Right Side - Content */}
-        <div className="text-center lg:text-left space-y-6 relative z-10">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-script text-dark-blue leading-tight">
-            Varnan is where stories find<br />
-            their voice and form
-          </h1>
-          
-          <div className="flex items-center justify-center lg:justify-start space-x-2 text-coral text-lg md:text-xl lg:text-2xl font-medium">
-            <span>Films</span>
-            <span className="mx-1">.</span>
-            <span>Brands</span>
-            <span className="mx-1">.</span>
-            <span>Art</span>
-          </div>
 
-          <p className="text-gray-700 text-base md:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 font-sans">
-            Since 2009, V've been telling stories - stories of people, their journeys, and the places that shape them. 
-            Some begin in polished boardrooms, others in humble village squares. But every story starts the same way - 
-            by listening with intention. V believes it takes trust, patience, and an eye for the unseen to capture what 
-            truly matters. V doesn't just tell stories - V honors them.
-          </p>
-        </div>
+      {/* Right Side: Tagline + Home Image  */}
+
+      <div
+
+        className="absolute right-side-text"
+
+        style={{
+
+          top: "30%",
+
+          right: "max(113px, 5%)",
+
+          transform: "translateY(-50%)",
+
+          zIndex: 30,
+
+          textAlign: "right",
+
+          maxWidth: "45vw"
+
+        }}
+
+      >
+
+        <div className="relative">
+
+        <h1 className="tagline">
+
+          Varnan is where stories<br /> find their voice and form
+
+        </h1>
+
+
+
+        {/* Home image just below tagline */}
+
+        <img
+
+          src={HomeImg}
+
+          alt="Home"
+
+          className="home-image"
+
+        />
+
+
+
       </div>
-    </section>
+
+      <div>
+
+        
+
+        {/* Paragraph below Home Image */}
+
+        <p
+
+
+
+  style={{
+
+    width: "min(360px, 40vw)",                        
+
+    height: "auto",                         
+
+    fontFamily: "'Instrument Sans', sans-serif",
+
+    fontWeight: 400,
+
+    fontStyle: "normal",
+
+    fontSize: "clamp(10px, 1.2vw, 13.5px)",
+
+    lineHeight: "1.2",
+
+    letterSpacing: "0%",
+
+    textAlign: "center",
+
+    color: "rgba(37, 39, 41, 1)",
+
+    background: "rgba(37, 39, 41, 0)",
+
+    overflow: "hidden",
+
+    position: "absolute",
+
+    top: "min(300px, 40vh)",
+
+    left: "max(90px, 5%)",
+
+    maxWidth: "40vw"
+
+  }}
+
+>
+
+
+
+  Since 2009, V've been telling stories - stories of people, their journeys,
+
+  and the places that shape them. Some begin in polished boardrooms, others
+
+  in humble village squares. But every story starts the same way - by
+
+  listening with intention. V believes it takes trust, patience, and an eye
+
+  for the unseen to capture what truly matters. V doesn't just tell stories -
+
+  V honors them.
+
+</p>
+
+
+
+
+
+      </div>
+
+      </div>
+
+      {/* Footer Scroll Bar */}
+
+      <div
+
+        className="absolute bottom-[23px] left-[34px] rounded-[5px] animate-scrollbar"
+
+        style={{
+
+          width: "150px",
+
+          height: "9px",
+
+          background: "#FDD0C1",
+
+          zIndex: 40,
+
+        }}
+
+      ></div>
+
+    </div>
+
   );
-};
 
-export default Hero;
+}

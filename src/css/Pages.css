@@ -1,0 +1,258 @@
+/* Responsive Styles for Page Components (FilmProduction, Branding, ArtCuration) */
+
+@media (max-width: 1024px) {
+  .page-heading {
+    font-size: 1.5vw !important;
+    width: 80% !important;
+    top: 2% !important;
+  }
+  
+  .page-underline {
+    width: 60% !important;
+    top: 7% !important;
+  }
+  
+  .page-side-image {
+    width: 30% !important;
+    left: 10% !important;
+  }
+  
+  .page-text {
+    font-size: 0.9vw !important;
+    line-height: 1.4vw !important;
+    width: 35% !important;
+    right: 20% !important;
+  }
+  
+  .page-back-button {
+    width: 8% !important;
+    min-width: 80px !important;
+    top: 12% !important;
+    left: 8% !important;
+  }
+  
+  .page-decorative-icon {
+    width: 5% !important;
+  }
+  
+  .page-explore-now {
+    font-size: 0.9vw !important;
+  }
+  
+  .page-arrow {
+    width: 2.5vw !important;
+  }
+  
+  .company-logo {
+    width: 140px;
+    height: 50px;
+    padding: 3px 15px 8px 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-heading {
+    font-size: 18px !important;
+    width: 90% !important;
+    top: 2% !important;
+    padding: 0 10px;
+  }
+  
+  .page-underline {
+    width: 70% !important;
+    top: 6% !important;
+  }
+  
+  .page-side-image {
+    width: 40% !important;
+    left: 5% !important;
+    top: 45% !important;
+  }
+  
+  .page-text {
+    font-size: 14px !important;
+    line-height: 20px !important;
+    width: 85% !important;
+    right: 5% !important;
+    top: 20% !important;
+    left: 5% !important;
+  }
+  
+  .page-back-button {
+    width: 10% !important;
+    min-width: 70px !important;
+    top: 11% !important;
+    left: 5% !important;
+  }
+  
+  .page-decorative-icon {
+    width: 6% !important;
+    display: none; /* Hide decorative icons on tablet */
+  }
+  
+  .page-explore-now {
+    font-size: 14px !important;
+  }
+  
+  .page-arrow {
+    width: 20px !important;
+  }
+  
+  .company-logo {
+    width: 120px;
+    height: 45px;
+    padding: 2px 10px 6px 10px;
+    top: 10px !important;
+    left: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-heading {
+    font-size: 16px !important;
+    width: 95% !important;
+    top: 1% !important;
+    padding: 0 15px;
+  }
+  
+  .page-underline {
+    width: 80% !important;
+    top: 5% !important;
+  }
+  
+  .page-side-image {
+    width: 50% !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(-50%) !important;
+    top: 50% !important;
+  }
+  
+  .page-text {
+    font-size: 12px !important;
+    line-height: 18px !important;
+    width: 90% !important;
+    right: 5% !important;
+    left: 5% !important;
+    top: 18% !important;
+  }
+  
+  .page-back-button {
+    width: 12% !important;
+    min-width: 60px !important;
+    top: 10% !important;
+    left: 3% !important;
+  }
+  
+  .page-decorative-icon {
+    display: none; /* Hide all decorative icons on mobile */
+  }
+  
+  .page-explore-now {
+    font-size: 12px !important;
+  }
+  
+  .page-arrow {
+    width: 18px !important;
+  }
+  
+  .company-logo {
+    width: 100px;
+    height: 40px;
+    padding: 2px 8px 5px 8px;
+  }
+}
+
+/* Contact Page Responsive */
+@media (max-width: 1024px) {
+  .contact-info-text {
+    font-size: 16px !important;
+    width: 90% !important;
+    max-width: 400px !important;
+    left: 5% !important;
+    top: 250px !important;
+  }
+  
+  .contact-form-heading {
+    width: 450px !important;
+    height: 70px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    top: 80px !important;
+  }
+  
+  .contact-form-container {
+    margin-right: 5% !important;
+    margin-top: 180px !important;
+  }
+  
+  .contact-decorative-top {
+    width: 250px !important;
+    height: 200px !important;
+  }
+  
+  .contact-decorative-bottom {
+    width: 280px !important;
+    height: 310px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-info-text {
+    font-size: 14px !important;
+    width: 95% !important;
+    left: 2.5% !important;
+    top: 200px !important;
+  }
+  
+  .contact-form-heading {
+    width: 350px !important;
+    height: 55px !important;
+    top: 70px !important;
+  }
+  
+  .contact-form-container {
+    margin-right: 2.5% !important;
+    margin-top: 150px !important;
+    max-width: 90% !important;
+  }
+  
+  .contact-decorative-top {
+    width: 200px !important;
+    height: 160px !important;
+  }
+  
+  .contact-decorative-bottom {
+    width: 220px !important;
+    height: 240px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-info-text {
+    font-size: 12px !important;
+    line-height: 18px !important;
+    width: 90% !important;
+    left: 5% !important;
+    top: 180px !important;
+  }
+  
+  .contact-form-heading {
+    width: 280px !important;
+    height: 45px !important;
+    top: 60px !important;
+  }
+  
+  .contact-form-container {
+    margin-right: 5% !important;
+    margin-top: 120px !important;
+    max-width: 90% !important;
+  }
+  
+  .contact-decorative-top,
+  .contact-decorative-bottom {
+    display: none; /* Hide decorative images on mobile */
+  }
+}
+
+
+
